@@ -1,0 +1,90 @@
+@model Orbita.Web.Models.AutoModViewModel
+@{
+    ViewData["Title"] = "Auto-Mod";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    ViewData["ActivePage"] = "AutoMod";
+}
+
+<h2>Auto-Mod</h2>
+@if (TempData["Success"] is string msg)
+{
+    <div class="alert-success">@msg</div>
+}
+
+<form asp-action="AutoMod" method="post" style="margin-bottom: 2rem;">
+    <div class="form-group">
+        <label>
+            <input type="checkbox" asp-for="AutoModEnabled" />
+            Enable Auto-Mod
+        </label>
+    </div>
+    <button type="submit" class="btn-orbita-primary btn-sm">Save</button>
+</form>
+
+<h3>Rules</h3>
+@if (Model.Rules.Count > 0)
+{
+    <div class="card-orbita" style="overflow-x: auto;">
+        <table class="table-orbita">
+            <thead>
+                <tr>
+                    <th>Pattern</th>
+                    <th>Type</th>
+                    <th>Action</th>
+                    <th>Reason</th>
+                    <th>Enabled</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var rule in Model.Rules)
+                {
+                    <tr>
+                        <td><code>@rule.Pattern</code></td>
+                        <td>@(rule.IsRegex ? "Regex" : "Text")</td>
+                        <td>@rule.Action</td>
+                        <td>@(rule.Reason ?? "—")</td>
+                        <td>@(rule.IsEnabled ? "Yes" : "No")</td>
+                        <td>
+                            <form asp-action="ToggleAutoModRule" method="post" style="display: inline;">
+                                <input type="hidden" name="id" value="@rule.Id" />
+                                <button type="submit" class="btn-orbita-secondary btn-xs">Toggle</button>
+                            </form>
+                            <form asp-action="RemoveAutoModRule" method="post" style="display: inline;">
+                                <input type="hidden" name="id" value="@rule.Id" />
+                                <button type="submit" class="btn-orbita-danger btn-xs">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p style="color: var(--muted-gray);">No auto-mod rules configured.</p>
+}
+
+<h3 style="margin-top: 2rem;">Add Rule</h3>
+<form asp-action="AddAutoModRule" method="post">
+    <div class="form-group">
+        <label>Pattern</label>
+        <input type="text" asp-for="NewPattern" class="form-control" placeholder="Text or regex pattern" />
+    </div>
+    <div class="form-group">
+        <label>
+            <input type="checkbox" asp-for="NewIsRegex" />
+            Regex (Pro+ only)
+        </label>
+    </div>
+    <div class="form-group">
+        <label>Action</label>
+        <select asp-for="NewAction" class="form-control" asp-items="Html.GetEnumSelectList<Orbita.Core.Enums.AutoModAction>()"></select>
+    </div>
+    <div class="form-group">
+        <label>Reason (optional)</label>
+        <input type="text" asp-for="NewReason" class="form-control" />
+    </div>
+    <button type="submit" class="btn-orbita-primary btn-sm">Add Rule</button>
+</form>

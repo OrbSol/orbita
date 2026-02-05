@@ -1,0 +1,45 @@
+@model GuildSelectViewModel
+@{
+    ViewData["Title"] = "Select Guild";
+}
+
+<section class="guild-select-page">
+    <div class="container">
+        <h1 class="guild-select-title">Select a Guild</h1>
+        <p class="guild-select-subtitle">Choose a guild to manage from the dashboard.</p>
+
+        @if (Model.Guilds.Count == 0)
+        {
+            <div class="text-center" style="padding: 3rem 0;">
+                <p style="color: var(--muted-gray); font-size: 1.125rem;">
+                    You don't have owner or admin access to any guilds yet.
+                </p>
+            </div>
+        }
+        else
+        {
+            <div class="guild-grid">
+                @foreach (var guild in Model.Guilds)
+                {
+                    <form method="post" asp-action="Select" asp-controller="Guild" style="display: contents;">
+                        <input type="hidden" name="tenantId" value="@guild.TenantId" />
+                        <button type="submit" class="guild-card">
+                            @if (guild.GuildIconUrl != null)
+                            {
+                                <img src="@guild.GuildIconUrl" alt="@guild.GuildName" class="guild-icon" />
+                            }
+                            else
+                            {
+                                <div class="guild-icon-placeholder">@guild.GuildName[0]</div>
+                            }
+                            <div class="guild-info">
+                                <h3>@guild.GuildName</h3>
+                                <span class="guild-role-badge">@(guild.IsOwner ? "Owner" : "Admin")</span>
+                            </div>
+                        </button>
+                    </form>
+                }
+            </div>
+        }
+    </div>
+</section>

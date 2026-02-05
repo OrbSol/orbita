@@ -1,0 +1,36 @@
+@model Orbita.Web.Models.WelcomeSettingsViewModel
+@{
+    ViewData["Title"] = "Welcome/Leave Messages";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    ViewData["ActivePage"] = "Welcome";
+}
+
+<h2>Welcome &amp; Leave Messages</h2>
+@if (TempData["Success"] is string msg)
+{
+    <div class="alert-success">@msg</div>
+}
+
+<form asp-action="Welcome" method="post">
+    <div class="form-group">
+        <label>Welcome Channel ID</label>
+        <input type="text" asp-for="WelcomeChannelId" class="form-control" placeholder="Channel ID (e.g. 123456789)" />
+    </div>
+    <div class="form-group">
+        <label>Welcome Message</label>
+        <textarea asp-for="WelcomeMessage" class="form-control" rows="4" placeholder="Welcome {username} to {server}! We now have {membercount} members."></textarea>
+        <small class="form-text text-muted">Variables: {username}, {server}, {membercount}</small>
+    </div>
+    <div class="form-group">
+        <label>Leave Message</label>
+        <textarea asp-for="LeaveMessage" class="form-control" rows="4" placeholder="{username} has left {server}. We now have {membercount} members."></textarea>
+        <small class="form-text text-muted">Variables: {username}, {server}, {membercount}</small>
+    </div>
+    <div class="form-group">
+        <label>
+            <input type="checkbox" asp-for="WelcomeEmbedEnabled" />
+            Send as embed
+        </label>
+    </div>
+    <button type="submit" class="btn-orbita-primary btn-sm">Save Settings</button>
+</form>

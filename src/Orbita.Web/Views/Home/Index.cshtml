@@ -1,0 +1,77 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-section">
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-content">
+        <h1 class="hero-title">
+            The all-in-one Discord
+            <span class="gradient-text">community bot</span>
+        </h1>
+        <p class="hero-subtitle">
+            Real-time translation, auto-moderation, XP leveling, starboard, custom commands, and more. Everything your server needs in one bot.
+        </p>
+        <div class="hero-actions">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Dashboard" asp-action="Index" class="btn btn-orbita-primary btn-lg">
+                    Go to Dashboard
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Auth" asp-action="Login" class="btn btn-orbita-primary btn-lg">
+                    Login with Discord
+                </a>
+            }
+        </div>
+        <div class="hero-features">
+            <div class="hero-feature-card">
+                <div class="feature-icon">&#127463;&#127468;</div>
+                <h3>Flag Reactions</h3>
+                <p>React with any country flag to instantly translate messages</p>
+            </div>
+            <div class="hero-feature-card">
+                <div class="feature-icon">&#9881;</div>
+                <h3>Multiple Providers</h3>
+                <p>Azure, Google Cloud, and DeepL with automatic routing</p>
+            </div>
+            <div class="hero-feature-card">
+                <div class="feature-icon">&#128202;</div>
+                <h3>Usage Dashboard</h3>
+                <p>Track translations, manage quotas, and review audit logs</p>
+            </div>
+            <div class="hero-feature-card">
+                <div class="feature-icon">&#128172;</div>
+                <h3>Slash Commands & DMs</h3>
+                <p>Translate on demand with /orbita-translate or DM the bot directly</p>
+            </div>
+            <div class="hero-feature-card">
+                <div class="feature-icon">&#129525;</div>
+                <h3>Thread & Embed Modes</h3>
+                <p>Choose how translations are delivered — threads, embeds, or webhooks</p>
+            </div>
+            <div class="hero-feature-card">
+                <div class="feature-icon">&#128214;</div>
+                <h3>Glossary & Voting</h3>
+                <p>Custom term replacements and quality voting for accurate translations</p>
+            </div>
+            <div class="hero-feature-card">
+                <div class="feature-icon">&#128075;</div>
+                <h3>Welcome & Leave</h3>
+                <p>Greet new members and say goodbye with customizable template messages</p>
+            </div>
+            <div class="hero-feature-card">
+                <div class="feature-icon">&#11088;</div>
+                <h3>Starboard & XP</h3>
+                <p>Highlight top messages and reward active members with levels and roles</p>
+            </div>
+            <div class="hero-feature-card">
+                <div class="feature-icon">&#128737;</div>
+                <h3>Auto-Mod & Commands</h3>
+                <p>Filter unwanted content and create custom commands for your community</p>
+            </div>
+        </div>
+    </div>
+</section>

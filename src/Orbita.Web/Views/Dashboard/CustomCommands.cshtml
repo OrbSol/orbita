@@ -1,0 +1,78 @@
+@model Orbita.Web.Models.CustomCommandsViewModel
+@{
+    ViewData["Title"] = "Custom Commands";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    ViewData["ActivePage"] = "CustomCommands";
+}
+
+<h2>Custom Commands</h2>
+@if (TempData["Success"] is string msg)
+{
+    <div class="alert-success">@msg</div>
+}
+
+<form asp-action="CustomCommands" method="post" style="margin-bottom: 2rem;">
+    <div class="form-group">
+        <label>
+            <input type="checkbox" asp-for="CustomCommandsEnabled" />
+            Enable Custom Commands
+        </label>
+    </div>
+    <div class="form-group">
+        <label>Command Prefix</label>
+        <input type="text" asp-for="CommandPrefix" class="form-control" style="max-width: 100px;" />
+    </div>
+    <button type="submit" class="btn-orbita-primary btn-sm">Save Settings</button>
+</form>
+
+<h3>Commands (@Model.Commands.Count / @(Model.MaxCommands == int.MaxValue ? "Unlimited" : Model.MaxCommands.ToString()))</h3>
+@if (Model.Commands.Count > 0)
+{
+    <div class="card-orbita" style="overflow-x: auto;">
+        <table class="table-orbita">
+            <thead>
+                <tr><th>Trigger</th><th>Response</th><th>Embed</th><th>Uses</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var cmd in Model.Commands)
+                {
+                    <tr>
+                        <td><code>@Model.CommandPrefix@cmd.Trigger</code></td>
+                        <td>@(cmd.Response.Length > 60 ? cmd.Response[..57] + "..." : cmd.Response)</td>
+                        <td>@(cmd.IsEmbed ? "Yes" : "No")</td>
+                        <td>@cmd.UsageCount</td>
+                        <td>
+                            <form asp-action="RemoveCustomCommand" method="post" style="display: inline;">
+                                <input type="hidden" name="id" value="@cmd.Id" />
+                                <button type="submit" class="btn-orbita-danger btn-xs">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<h3 style="margin-top: 2rem;">Add Command</h3>
+<form asp-action="AddCustomCommand" method="post">
+    <div class="form-group">
+        <label>Trigger (without prefix)</label>
+        <input type="text" asp-for="NewTrigger" class="form-control" placeholder="e.g. rules" />
+    </div>
+    <div class="form-group">
+        <label>Response</label>
+        <textarea asp-for="NewResponse" class="form-control" rows="3" placeholder="The bot's response when this command is used"></textarea>
+    </div>
+    <div class="form-group">
+        <label>
+            <input type="checkbox" asp-for="NewIsEmbed" />
+            Send as embed (Pro+ only)
+        </label>
+    </div>
+    <div class="form-group">
+        <label>Required Role ID (optional)</label>
+        <input type="text" asp-for="NewRequiredRoleId" class="form-control" placeholder="Leave empty for no restriction" />
+    </div>
+    <button type="submit" class="btn-orbita-primary btn-sm">Add Command</button>
+</form>

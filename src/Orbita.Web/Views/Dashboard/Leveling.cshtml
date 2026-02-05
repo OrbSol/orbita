@@ -1,0 +1,106 @@
+@model Orbita.Web.Models.LevelingViewModel
+@{
+    ViewData["Title"] = "Leveling";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    ViewData["ActivePage"] = "Leveling";
+}
+
+<h2>XP &amp; Leveling</h2>
+@if (TempData["Success"] is string msg)
+{
+    <div class="alert-success">@msg</div>
+}
+
+<form asp-action="Leveling" method="post" style="margin-bottom: 2rem;">
+    <div class="form-group">
+        <label>
+            <input type="checkbox" asp-for="LevelingEnabled" />
+            Enable Leveling
+        </label>
+    </div>
+    <div class="form-group">
+        <label>Level Up Channel ID (optional)</label>
+        <input type="text" asp-for="LevelUpChannelId" class="form-control" placeholder="Leave empty to use same channel" />
+    </div>
+    <div class="form-group">
+        <label>XP Per Message</label>
+        <input type="number" asp-for="XpPerMessage" class="form-control" min="1" max="100" />
+    </div>
+    <div class="form-group">
+        <label>XP Cooldown (seconds)</label>
+        <input type="number" asp-for="XpCooldownSeconds" class="form-control" min="0" max="600" />
+    </div>
+    <button type="submit" class="btn-orbita-primary btn-sm">Save Settings</button>
+</form>
+
+<h3>Level Rewards</h3>
+@if (Model.Rewards.Count > 0)
+{
+    <div class="card-orbita" style="overflow-x: auto;">
+        <table class="table-orbita">
+            <thead>
+                <tr><th>Level</th><th>Role</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var reward in Model.Rewards)
+                {
+                    <tr>
+                        <td>@reward.Level</td>
+                        <td>@reward.RoleName</td>
+                        <td>
+                            <form asp-action="RemoveLevelReward" method="post" style="display: inline;">
+                                <input type="hidden" name="id" value="@reward.Id" />
+                                <button type="submit" class="btn-orbita-danger btn-xs">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<form asp-action="AddLevelReward" method="post" style="margin-top: 1rem;">
+    <div style="display: flex; gap: 1rem; align-items: end; flex-wrap: wrap;">
+        <div class="form-group">
+            <label>Level</label>
+            <input type="number" asp-for="NewRewardLevel" class="form-control" min="1" style="width: 80px;" />
+        </div>
+        <div class="form-group">
+            <label>Role ID</label>
+            <input type="text" asp-for="NewRewardRoleId" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label>Role Name</label>
+            <input type="text" asp-for="NewRewardRoleName" class="form-control" />
+        </div>
+        <button type="submit" class="btn-orbita-primary btn-sm">Add Reward</button>
+    </div>
+</form>
+
+<h3 style="margin-top: 2rem;">Leaderboard (Top 20)</h3>
+@if (Model.Leaderboard.Count > 0)
+{
+    <div class="card-orbita" style="overflow-x: auto;">
+        <table class="table-orbita">
+            <thead>
+                <tr><th>#</th><th>User</th><th>Level</th><th>XP</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var entry in Model.Leaderboard)
+                {
+                    <tr>
+                        <td>@entry.Rank</td>
+                        <td>@entry.Username</td>
+                        <td>@entry.Level</td>
+                        <td>@entry.XP.ToString("N0")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p style="color: var(--muted-gray);">No users have earned XP yet.</p>
+}

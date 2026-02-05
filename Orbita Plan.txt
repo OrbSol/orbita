@@ -1,0 +1,170 @@
+ORBITA – Commercial Development & Deployment Plan
+
+This document defines the complete end-to-end plan for building, deploying, and commercializing the Orbita Discord bot platform.
+It is intended to be used as a precise implementation guide.
+
+────────────────────────────────────────────────────────
+1. PRODUCT OVERVIEW
+────────────────────────────────────────────────────────
+Orbita is a commercial Discord bot and SaaS dashboard offering:
+• Translation via flag reactions only (no auto-translation)
+• Webhook impersonation for translated messages
+• Tier-based translation quality and allowances
+• Reaction role assignment (restricted roles)
+• Announcements, onboarding, and moderation
+• Full audit logs and observability for Lagrange
+
+────────────────────────────────────────────────────────
+2. CORE DECISIONS (LOCKED)
+────────────────────────────────────────────────────────
+• Providers: Azure Translator, Google Cloud Translate, DeepL
+• Routing: AUTO with fallback + notify (Pro/Elite only)
+• Billing: Stripe
+• Metering: Characters per month
+• Credits: Non-expiring packs per model
+• Posting: Webhook impersonation + 🌐 XX footer
+• Hosting: Single VPS (Ubuntu + SQL Server + Nginx)
+• Discord library: Discord.Net
+• Architecture: MVC Web + API + Worker Service
+
+────────────────────────────────────────────────────────
+3. ARCHITECTURE
+────────────────────────────────────────────────────────
+Solution Structure:
+• Orbita.Web – MVC + API + Stripe + OAuth
+• Orbita.BotWorker – Discord Gateway bot
+• Orbita.Core – Domain models & interfaces
+• Orbita.Infrastructure – EF Core + providers
+
+Control Plane:
+• Dashboard
+• API
+• Billing
+• Metrics
+
+Execution Plane:
+• Discord Gateway
+• Translation pipeline
+• Moderation
+• Role assignment
+
+────────────────────────────────────────────────────────
+4. COMMERCIAL MODEL
+────────────────────────────────────────────────────────
+TIERS:
+BASIC
+• Choose 1 model
+• Model-specific monthly allowance
+• Can buy non-expiring credit packs
+• Limited bot features
+• 7-day trial (Azure only)
+
+PRO
+• Choose 2 models
+• Fallback enabled with notification
+• Advanced moderation & reaction roles
+• Credit packs supported
+
+ELITE
+• All 3 models
+• Best allowances and multipliers
+• Priority processing
+• All features unlocked
+
+NON-TRANSLATION TIERS
+• No translation
+• Moderation, onboarding, announcements only
+
+────────────────────────────────────────────────────────
+5. TRANSLATION PIPELINE
+────────────────────────────────────────────────────────
+Trigger: Flag reaction added
+
+Steps:
+1. Resolve tenant (guild)
+2. Validate plan and channel settings
+3. Map flag → language
+4. Fetch message content
+5. Count characters
+6. Select provider (AUTO routing)
+7. Enforce quota
+8. Translate text
+9. Post via webhook impersonation
+10. Append footer: 🌐 XX
+11. Log usage, audit, telemetry
+
+Fallback Rules:
+• Pro/Elite: fallback + notify
+• Basic: refuse and prompt upgrade
+
+────────────────────────────────────────────────────────
+6. DATA MODEL (SUMMARY)
+────────────────────────────────────────────────────────
+Tenancy:
+• Tenants
+• TenantUsers
+
+Billing:
+• Plans
+• PlanModelAllowances
+• TenantSubscriptions
+• TenantPlanState
+
+Usage:
+• TenantMonthlyUsage
+• TenantCreditBalance
+• CreditPackPurchases
+
+Bot Configuration:
+• GuildSettings
+• ChannelSettings
+• ReactionRoleRules
+• AllowedAssignableRoles
+
+Telemetry:
+• TranslationLogs
+• AuditLogs
+• ErrorLogs
+
+────────────────────────────────────────────────────────
+7. STRIPE
+────────────────────────────────────────────────────────
+• Subscriptions per tier
+• Add-on products for model credit packs
+• Webhook-based entitlement enforcement
+• Idempotent webhook processing
+
+────────────────────────────────────────────────────────
+8. DEPLOYMENT
+────────────────────────────────────────────────────────
+• Ubuntu VPS
+• SQL Server (capped memory + swap)
+• Nginx reverse proxy
+• systemd services:
+  - orbita-web.service
+  - orbita-bot.service
+
+────────────────────────────────────────────────────────
+9. OBSERVABILITY (LAGRANGE)
+────────────────────────────────────────────────────────
+Tracked:
+• Characters translated per model
+• Fallback counts
+• Errors
+• Commands & moderation actions
+• Provider usage and cost estimates
+
+Exposed via:
+• /api/metrics/* endpoints
+
+────────────────────────────────────────────────────────
+10. FINAL NOTES
+────────────────────────────────────────────────────────
+This plan is designed for:
+• Day-1 monetization
+• Predictable margins
+• Scalability
+• Feature expansion without refactors
+
+Orbita is positioned as a translation control plane, not just a Discord bot.
+

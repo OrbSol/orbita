@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Orbita.Core/Orbita.Core.csproj" />
+    <Project Path="src/Orbita.Infrastructure/Orbita.Infrastructure.csproj" />
+    <Project Path="src/Orbita.Web/Orbita.Web.csproj" />
+    <Project Path="src/Orbita.BotCommon/Orbita.BotCommon.csproj" />
+    <Project Path="src/Orbita.TranslationWorker/Orbita.TranslationWorker.csproj" />
+    <Project Path="src/Orbita.CommunityWorker/Orbita.CommunityWorker.csproj" />
+    <Project Path="src/Orbita.AdminWorker/Orbita.AdminWorker.csproj" />
+    <Project Path="src/Orbita.Tests/Orbita.Tests.csproj" />
+  </Folder>
+</Solution>

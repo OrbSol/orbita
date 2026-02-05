@@ -1,0 +1,35 @@
+@if (User.Identity?.IsAuthenticated == true)
+{
+    var avatarUrl = User.FindFirst("avatar")?.Value;
+    var username = User.FindFirst("username")?.Value ?? "User";
+
+    <div class="nav-user-area">
+        <div class="dropdown">
+            <button class="btn btn-link nav-link dropdown-toggle d-flex align-items-center gap-2" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                @if (avatarUrl != null)
+                {
+                    <img src="@avatarUrl" alt="Avatar" class="nav-avatar" />
+                }
+                else
+                {
+                    <div class="nav-avatar-placeholder">@username[0]</div>
+                }
+                <span class="nav-username">@username</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                <li><a class="dropdown-item" asp-controller="Guild" asp-action="Select">Switch Guild</a></li>
+                <li><a class="dropdown-item" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                    <form asp-controller="Auth" asp-action="Logout" method="post">
+                        <button type="submit" class="dropdown-item">Logout</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+}
+else
+{
+    <a class="btn btn-orbita-primary btn-sm" asp-controller="Auth" asp-action="Login">Login with Discord</a>
+}

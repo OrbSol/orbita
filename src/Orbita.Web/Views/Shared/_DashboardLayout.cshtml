@@ -1,0 +1,123 @@
+@inject IConfiguration Configuration
+@{
+    var activePage = ViewData["ActivePage"]?.ToString() ?? "Overview";
+    var guildName = ViewData["GuildName"]?.ToString() ?? "Guild";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Orbita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <nav class="navbar-orbita">
+            <div class="navbar-inner">
+                <a class="navbar-brand-orbita" href="/">
+                    <span class="brand-icon">&#9678;</span>
+                    <span class="brand-text">Orbita</span>
+                </a>
+                <div class="navbar-links">
+                    <span class="dashboard-header-guild">@guildName</span>
+                </div>
+                <div class="navbar-actions">
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="dashboard-wrapper">
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-guild-info">
+                <p class="sidebar-guild-name">@guildName</p>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="sidebar-nav-item @(activePage == "Overview" ? "active" : "")">
+                    <a asp-controller="Dashboard" asp-action="Index">
+                        <span class="sidebar-nav-icon">&#9673;</span>
+                        Overview
+                    </a>
+                </li>
+                <li class="sidebar-nav-item @(activePage == "Settings" ? "active" : "")">
+                    <a asp-controller="Dashboard" asp-action="Settings">
+                        <span class="sidebar-nav-icon">&#9881;</span>
+                        Settings
+                    </a>
+                </li>
+                <li class="sidebar-nav-item @(activePage == "Glossary" ? "active" : "")">
+                    <a asp-controller="Dashboard" asp-action="Glossary">
+                        <span class="sidebar-nav-icon">&#128214;</span>
+                        Glossary
+                    </a>
+                </li>
+                <li class="sidebar-nav-item @(activePage == "Usage" ? "active" : "")">
+                    <a asp-controller="Dashboard" asp-action="Usage">
+                        <span class="sidebar-nav-icon">&#128202;</span>
+                        Usage
+                    </a>
+                </li>
+                <li class="sidebar-nav-item @(activePage == "Audit" ? "active" : "")">
+                    <a asp-controller="Dashboard" asp-action="Audit">
+                        <span class="sidebar-nav-icon">&#128221;</span>
+                        Audit Log
+                    </a>
+                </li>
+                <li class="sidebar-nav-item @(activePage == "Billing" ? "active" : "")">
+                    <a asp-controller="Dashboard" asp-action="Billing">
+                        <span class="sidebar-nav-icon">&#128179;</span>
+                        Billing
+                    </a>
+                </li>
+                <li class="sidebar-nav-item @(activePage == "Modules" ? "active" : "")">
+                    <a asp-controller="Dashboard" asp-action="Modules">
+                        <span class="sidebar-nav-icon">&#128296;</span>
+                        Modules
+                    </a>
+                </li>
+                <li class="sidebar-nav-divider"><span>Community</span></li>
+                <li class="sidebar-nav-item @(activePage == "Welcome" ? "active" : "")">
+                    <a asp-controller="Dashboard" asp-action="Welcome">
+                        <span class="sidebar-nav-icon">&#128075;</span>
+                        Welcome/Leave
+                    </a>
+                </li>
+                <li class="sidebar-nav-item @(activePage == "Starboard" ? "active" : "")">
+                    <a asp-controller="Dashboard" asp-action="Starboard">
+                        <span class="sidebar-nav-icon">&#11088;</span>
+                        Starboard
+                    </a>
+                </li>
+                <li class="sidebar-nav-item @(activePage == "AutoMod" ? "active" : "")">
+                    <a asp-controller="Dashboard" asp-action="AutoMod">
+                        <span class="sidebar-nav-icon">&#128737;</span>
+                        Auto-Mod
+                    </a>
+                </li>
+                <li class="sidebar-nav-item @(activePage == "Leveling" ? "active" : "")">
+                    <a asp-controller="Dashboard" asp-action="Leveling">
+                        <span class="sidebar-nav-icon">&#127942;</span>
+                        Leveling
+                    </a>
+                </li>
+                <li class="sidebar-nav-item @(activePage == "CustomCommands" ? "active" : "")">
+                    <a asp-controller="Dashboard" asp-action="CustomCommands">
+                        <span class="sidebar-nav-icon">&#9889;</span>
+                        Commands
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        <div class="dashboard-content">
+            @RenderBody()
+        </div>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,76 @@
+@model GlossaryViewModel
+@{
+    ViewData["Title"] = "Glossary";
+    ViewData["ActivePage"] = "Glossary";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="dashboard-page-title">Translation Glossary</h1>
+<p class="dashboard-page-subtitle">Define custom term replacements applied after translation for @Model.GuildName.</p>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert-orbita">@TempData["Success"]</div>
+}
+
+<div class="card-orbita" style="margin-bottom: 1.5rem;">
+    <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 1rem;">Add Glossary Term</h3>
+
+    <form method="post" asp-action="AddGlossaryTerm" asp-controller="Dashboard">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label">Source Term</label>
+                <input class="form-control" name="NewSourceTerm" placeholder="e.g. Orbita" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Target Term</label>
+                <input class="form-control" name="NewTargetTerm" placeholder="e.g. Orbita" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Language</label>
+                <input class="form-control" name="NewTargetLanguage" value="es" placeholder="es" />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-orbita-primary">Add</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="card-orbita">
+    <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 1rem;">Current Terms</h3>
+
+    @if (Model.Terms.Count == 0)
+    {
+        <p style="color: var(--muted-gray);">No glossary terms defined.</p>
+    }
+    else
+    {
+        <table class="table-orbita">
+            <thead>
+                <tr>
+                    <th>Source</th>
+                    <th>Target</th>
+                    <th>Language</th>
+                    <th style="width: 100px;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var term in Model.Terms)
+                {
+                    <tr>
+                        <td>@term.SourceTerm</td>
+                        <td>@term.TargetTerm</td>
+                        <td>@term.TargetLanguage</td>
+                        <td>
+                            <form method="post" asp-action="RemoveGlossaryTerm" asp-controller="Dashboard" style="display: inline;">
+                                <input type="hidden" name="glossaryTermId" value="@term.Id" />
+                                <button type="submit" class="btn-orbita-danger">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

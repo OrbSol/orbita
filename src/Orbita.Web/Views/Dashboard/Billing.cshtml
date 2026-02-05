@@ -1,0 +1,210 @@
+@model Orbita.Web.Models.BillingViewModel
+@{
+    ViewData["Title"] = "Billing";
+    ViewData["ActivePage"] = "Billing";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <h2 class="mb-4">Billing & Plans</h2>
+
+    @if (ViewContext.HttpContext.Request.Query.ContainsKey("upgraded"))
+    {
+        <div class="alert alert-success alert-dismissible fade show">Plan upgraded successfully! <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    }
+    @if (ViewContext.HttpContext.Request.Query.ContainsKey("credits"))
+    {
+        <div class="alert alert-success alert-dismissible fade show">Credit pack purchased successfully! <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    }
+
+    <!-- Current Plans Summary -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header"><h5 class="mb-0">Translation Plan</h5></div>
+                <div class="card-body">
+                    <h4>@Model.TranslationPlanName</h4>
+                    @if (Model.TranslationStatus.HasValue)
+                    {
+                        <span class="badge @(Model.TranslationStatus == Orbita.Core.Enums.SubscriptionStatus.Active ? "bg-success" : "bg-warning")">@Model.TranslationStatus</span>
+                    }
+                    @if (Model.MonthlyCharacterLimit > 0)
+                    {
+                        <div class="mt-3">
+                            <small class="text-muted">Character Usage</small>
+                            <div class="progress mt-1" style="height: 20px;">
+                                @{
+                                    var pct = Model.MonthlyCharacterLimit > 0 ? (double)Model.CharactersUsedThisMonth / Model.MonthlyCharacterLimit * 100 : 0;
+                                    var barClass = pct > 90 ? "bg-danger" : pct > 70 ? "bg-warning" : "bg-primary";
+                                }
+                                <div class="progress-bar @barClass" style="width: @pct%">@Model.CharactersUsedThisMonth.ToString("N0") / @Model.MonthlyCharacterLimit.ToString("N0")</div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Bot Features Plan</h5>
+                </div>
+                <div class="card-body">
+                    <h4>@Model.BotPlanName</h4>
+                    @if (Model.BotStatus.HasValue)
+                    {
+                        <span class="badge @(Model.BotStatus == Orbita.Core.Enums.SubscriptionStatus.Active ? "bg-success" : "bg-warning")">@Model.BotStatus</span>
+                    }
+                    <div class="mt-3">
+                        <a href="@Url.Action("Modules", "Dashboard")" class="btn btn-outline-primary btn-sm">Manage Modules</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Credit Balances -->
+    <div class="card mb-4">
+        <div class="card-header"><h5 class="mb-0">Credit Balances</h5></div>
+        <div class="card-body">
+            <div class="row text-center">
+                <div class="col-3">
+                    <h5>@Model.AzureCredits.ToString("N0")</h5>
+                    <small class="text-muted">Azure</small>
+                </div>
+                <div class="col-3">
+                    <h5>@Model.GoogleCredits.ToString("N0")</h5>
+                    <small class="text-muted">Google</small>
+                </div>
+                <div class="col-3">
+                    <h5>@Model.DeepLCredits.ToString("N0")</h5>
+                    <small class="text-muted">DeepL</small>
+                </div>
+                <div class="col-3">
+                    <h5>@Model.GenericCredits.ToString("N0")</h5>
+                    <small class="text-muted">General</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Translation Plans -->
+    <h4 class="mb-3">Translation Plans</h4>
+    <div class="row mb-4">
+        @foreach (var plan in Model.TranslationPlans)
+        {
+            <div class="col-md-3">
+                <div class="card h-100 @(plan.IsCurrent ? "border-primary" : "")">
+                    <div class="card-body text-center">
+                        <h5>@plan.Name</h5>
+                        <h3 class="text-primary">@(plan.MonthlyPriceUsd > 0 ? $"${plan.MonthlyPriceUsd}/mo" : "Free")</h3>
+                        <p>@plan.MonthlyCharacterLimit.ToString("N0") chars/mo</p>
+                        @if (plan.ProviderNames.Any())
+                        {
+                            <small class="text-muted">@string.Join(", ", plan.ProviderNames)</small>
+                        }
+                        <div class="mt-3">
+                            @if (plan.IsCurrent)
+                            {
+                                <span class="badge bg-primary">Current</span>
+                            }
+                            else if (plan.MonthlyPriceUsd > 0)
+                            {
+                                <form method="post" asp-action="Upgrade">
+                                    <input type="hidden" name="planId" value="@plan.PlanId" />
+                                    <button type="submit" class="btn btn-outline-primary btn-sm">Upgrade</button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Bot Features Plans -->
+    <h4 class="mb-3">Bot Features Plans</h4>
+    <div class="row mb-4">
+        @foreach (var plan in Model.BotPlans)
+        {
+            <div class="col-md-4">
+                <div class="card h-100 @(plan.IsCurrent ? "border-primary" : "")">
+                    <div class="card-body text-center">
+                        <h5>@plan.Name</h5>
+                        <h3 class="text-primary">$@plan.MonthlyPriceUsd/mo</h3>
+                        <p>@(plan.MaxModules >= 4 ? "All 4 modules + premium" : $"Pick {plan.MaxModules} module{(plan.MaxModules > 1 ? "s" : "")}")</p>
+                        <div class="mt-3">
+                            @if (plan.IsCurrent)
+                            {
+                                <span class="badge bg-primary">Current</span>
+                            }
+                            else
+                            {
+                                <form method="post" asp-action="Upgrade">
+                                    <input type="hidden" name="planId" value="@plan.PlanId" />
+                                    <button type="submit" class="btn btn-outline-primary btn-sm">Upgrade</button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Credit Packs -->
+    <h4 class="mb-3">Credit Packs</h4>
+    @foreach (var group in Model.CreditPacks.GroupBy(p => p.ProviderName))
+    {
+        <h5 class="mt-3">@group.Key</h5>
+        <div class="row mb-3">
+            @foreach (var pack in group)
+            {
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h5>@pack.Label Characters</h5>
+                            <h4 class="text-success">$@pack.PriceUsd</h4>
+                            <form method="post" asp-action="BuyCredits">
+                                <input type="hidden" name="provider" value="@pack.Provider" />
+                                <input type="hidden" name="characterAmount" value="@pack.CharacterAmount" />
+                                <input type="hidden" name="priceUsd" value="@pack.PriceUsd" />
+                                <button type="submit" class="btn btn-success btn-sm">Purchase</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Manage Subscription -->
+    @if (Model.HasStripeSubscription)
+    {
+        <div class="mt-4">
+            <form method="post" asp-action="ManageSubscription">
+                <button type="submit" class="btn btn-outline-secondary">Manage Subscription on Stripe</button>
+            </form>
+        </div>
+    }
+
+    <!-- Purchase History -->
+    @if (Model.PurchaseHistory.Any())
+    {
+        <h4 class="mt-4 mb-3">Purchase History</h4>
+        <table class="table table-striped">
+            <thead><tr><th>Provider</th><th>Characters</th><th>Price</th><th>Date</th></tr></thead>
+            <tbody>
+                @foreach (var item in Model.PurchaseHistory)
+                {
+                    <tr>
+                        <td>@item.Provider</td>
+                        <td>@item.CharacterAmount.ToString("N0")</td>
+                        <td>$@item.PriceUsd</td>
+                        <td>@item.PurchasedAt.ToString("MMM dd, yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

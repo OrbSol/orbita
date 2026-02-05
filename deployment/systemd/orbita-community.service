@@ -1,0 +1,23 @@
+[Unit]
+Description=Orbita Community Worker
+After=network.target
+
+[Service]
+Type=notify
+WorkingDirectory=/opt/orbita/community
+ExecStart=/opt/orbita/community/Orbita.CommunityWorker
+Restart=on-failure
+RestartSec=10s
+SyslogIdentifier=orbita-community
+
+Environment=DOTNET_ENVIRONMENT=Production
+Environment=ConnectionStrings__DefaultConnection=
+Environment=Discord__BotToken=
+Environment=TranslationProviders__Azure__SubscriptionKey=
+Environment=TranslationProviders__Azure__Region=eastus
+Environment=TranslationProviders__Google__ApiKey=
+Environment=TranslationProviders__DeepL__ApiKey=
+Environment=TranslationProviders__DeepL__UseFreeApi=true
+
+[Install]
+WantedBy=multi-user.target

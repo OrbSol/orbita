@@ -1,0 +1,68 @@
+@model AuditLogViewModel
+@{
+    ViewData["Title"] = "Audit Log";
+    ViewData["ActivePage"] = "Audit";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="dashboard-page-title">Audit Log</h1>
+<p class="dashboard-page-subtitle">Review administrative actions for @Model.GuildName.</p>
+
+<div class="card-orbita">
+    @if (Model.Entries.Count == 0)
+    {
+        <p style="color: var(--muted-gray); padding: 2rem 0; text-align: center;">No audit entries yet.</p>
+    }
+    else
+    {
+        <table class="table-orbita">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Action</th>
+                    <th>User</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var entry in Model.Entries)
+                {
+                    <tr>
+                        <td>@entry.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@entry.Action</td>
+                        <td>@(entry.DiscordUserId?.ToString() ?? "—")</td>
+                        <td>@(entry.Details ?? "—")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@if (Model.TotalPages > 1)
+{
+    <div class="pagination-orbita">
+        @if (Model.Page > 1)
+        {
+            <a class="page-btn" asp-action="Audit" asp-route-page="@(Model.Page - 1)">&laquo; Prev</a>
+        }
+        else
+        {
+            <span class="page-btn disabled">&laquo; Prev</span>
+        }
+
+        @for (var i = 1; i <= Model.TotalPages; i++)
+        {
+            <a class="page-btn @(i == Model.Page ? "active" : "")" asp-action="Audit" asp-route-page="@i">@i</a>
+        }
+
+        @if (Model.Page < Model.TotalPages)
+        {
+            <a class="page-btn" asp-action="Audit" asp-route-page="@(Model.Page + 1)">Next &raquo;</a>
+        }
+        else
+        {
+            <span class="page-btn disabled">Next &raquo;</span>
+        }
+    </div>
+}

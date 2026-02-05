@@ -1,0 +1,50 @@
+@model AdminRevenueViewModel
+@{
+    ViewData["Title"] = "Admin - Revenue";
+}
+
+<div class="container" style="max-width: 1100px; margin: 2rem auto; padding: 0 1rem;">
+    <a asp-action="Index" style="color: #888; text-decoration: none; margin-bottom: 1rem; display: inline-block;">&larr; Back to Admin</a>
+
+    <h1 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 2rem;">Revenue Report</h1>
+
+    <div class="row g-4" style="margin-bottom: 2rem;">
+        <div class="col-md-4">
+            <div class="card-orbita">
+                <h3 style="font-size: 0.875rem; color: #888;">Subscription MRR</h3>
+                <p style="font-size: 2rem; font-weight: 700; margin: 0;">$@Model.TotalSubscriptionRevenue.ToString("F2")</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-orbita">
+                <h3 style="font-size: 0.875rem; color: #888;">Total Credit Revenue</h3>
+                <p style="font-size: 2rem; font-weight: 700; margin: 0;">$@Model.TotalCreditRevenue.ToString("F2")</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-orbita">
+        <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 1rem;">Monthly Breakdown</h3>
+        <table class="table-orbita">
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Subscriptions</th>
+                    <th>Credits</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var month in Model.Months)
+                {
+                    <tr>
+                        <td>@(new DateTime(month.Year, month.Month, 1).ToString("MMM yyyy"))</td>
+                        <td>$@month.SubscriptionRevenue.ToString("F2")</td>
+                        <td>$@month.CreditRevenue.ToString("F2")</td>
+                        <td style="font-weight: 700;">$@month.Total.ToString("F2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+@model Orbita.Web.Models.StarboardSettingsViewModel
+@{
+    ViewData["Title"] = "Starboard";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    ViewData["ActivePage"] = "Starboard";
+}
+
+<h2>Starboard</h2>
+@if (TempData["Success"] is string msg)
+{
+    <div class="alert-success">@msg</div>
+}
+
+<form asp-action="Starboard" method="post">
+    <div class="form-group">
+        <label>Starboard Channel ID</label>
+        <input type="text" asp-for="StarboardChannelId" class="form-control" placeholder="Channel ID for starboard posts" />
+    </div>
+    <div class="form-group">
+        <label>Star Threshold: <strong id="thresholdDisplay">@Model.StarboardThreshold</strong></label>
+        <input type="range" asp-for="StarboardThreshold" class="form-control" min="1" max="20" oninput="document.getElementById('thresholdDisplay').textContent=this.value" />
+    </div>
+    <div class="form-group">
+        <label>Starboard Emoji</label>
+        <input type="text" asp-for="StarboardEmoji" class="form-control" style="max-width: 100px;" />
+    </div>
+    <button type="submit" class="btn-orbita-primary btn-sm">Save Settings</button>
+</form>

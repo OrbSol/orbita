@@ -1,0 +1,1170 @@
+/* ==========================================================================
+   Orbita — Dark Space Theme (OrbitalSolutions aesthetic)
+   ========================================================================== */
+
+:root {
+    --space-black: #0a0a0f;
+    --deep-space: #0d0d1a;
+    --nebula-purple: #6b21a8;
+    --cosmic-blue: #1e40af;
+    --electric-blue: #3b82f6;
+    --star-white: #f8fafc;
+    --muted-gray: #94a3b8;
+    --border-glow: rgba(139, 92, 246, 0.2);
+    --gradient-primary: linear-gradient(135deg, #1e40af 0%, #6b21a8 100%);
+    --gradient-glow: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #6b21a8 100%);
+    --card-bg: rgba(13, 13, 26, 0.8);
+    --input-bg: rgba(10, 10, 15, 0.8);
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar (matches OrbitalSolutions aesthetic) */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--space-black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--cosmic-blue), var(--nebula-purple));
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--electric-blue), #a855f7);
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--space-black);
+    color: var(--star-white);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--electric-blue);
+    text-decoration: none;
+}
+
+a:hover {
+    color: #60a5fa;
+}
+
+/* ==========================================================================
+   Navbar — Glassmorphism
+   ========================================================================== */
+
+.navbar-orbita {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(10, 10, 15, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-glow);
+    box-shadow: 0 4px 30px rgba(107, 33, 168, 0.1);
+}
+
+.navbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    height: 64px;
+    gap: 2rem;
+}
+
+.navbar-brand-orbita {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--star-white);
+    text-decoration: none;
+}
+
+.navbar-brand-orbita:hover {
+    color: var(--star-white);
+}
+
+.brand-icon {
+    font-size: 1.5rem;
+    background: var(--gradient-glow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex: 1;
+}
+
+.nav-link-orbita {
+    color: var(--muted-gray);
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.nav-link-orbita:hover {
+    color: var(--star-white);
+    background: rgba(139, 92, 246, 0.1);
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+}
+
+.nav-user-area .dropdown-toggle {
+    color: var(--star-white);
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+}
+
+.nav-user-area .dropdown-toggle::after {
+    color: var(--muted-gray);
+}
+
+.nav-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--border-glow);
+}
+
+.nav-avatar-placeholder {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+}
+
+.nav-username {
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.dropdown-menu {
+    background: var(--deep-space);
+    border: 1px solid var(--border-glow);
+    border-radius: 12px;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.dropdown-item {
+    color: var(--muted-gray);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+.dropdown-item:hover {
+    background: rgba(139, 92, 246, 0.15);
+    color: var(--star-white);
+}
+
+.dropdown-divider {
+    border-color: var(--border-glow);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn-orbita-primary {
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 0.75rem 2rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(107, 33, 168, 0.3);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-orbita-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(107, 33, 168, 0.5);
+    color: white;
+}
+
+.btn-orbita-primary.btn-sm {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.8125rem;
+}
+
+.btn-orbita-primary.btn-lg {
+    padding: 1rem 2.5rem;
+    font-size: 1.0625rem;
+}
+
+.btn-orbita-secondary {
+    background: transparent;
+    color: var(--muted-gray);
+    border: 1px solid var(--border-glow);
+    border-radius: 50px;
+    padding: 0.75rem 2rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-orbita-secondary:hover {
+    border-color: rgba(139, 92, 246, 0.5);
+    color: var(--star-white);
+    background: rgba(139, 92, 246, 0.1);
+    transform: translateY(-3px);
+}
+
+.btn-orbita-danger {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 50px;
+    padding: 0.4rem 1rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-orbita-danger:hover {
+    background: rgba(239, 68, 68, 0.25);
+    color: #fca5a5;
+}
+
+/* ==========================================================================
+   Cards
+   ========================================================================== */
+
+.card-orbita {
+    background: var(--card-bg);
+    border: 1px solid var(--border-glow);
+    border-radius: 20px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.card-orbita:hover {
+    box-shadow: 0 8px 40px rgba(107, 33, 168, 0.15);
+    border-color: rgba(139, 92, 246, 0.4);
+}
+
+/* ==========================================================================
+   Forms / Inputs
+   ========================================================================== */
+
+.form-orbita .form-label {
+    color: var(--muted-gray);
+    font-weight: 500;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.form-orbita .form-control,
+.form-orbita .form-select {
+    background: var(--input-bg);
+    border: 1px solid var(--border-glow);
+    border-radius: 12px;
+    color: var(--star-white);
+    padding: 0.75rem 1rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.9375rem;
+    transition: all 0.2s ease;
+}
+
+.form-orbita .form-control:focus,
+.form-orbita .form-select:focus {
+    background: var(--input-bg);
+    border-color: var(--electric-blue);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    color: var(--star-white);
+    outline: none;
+}
+
+.form-orbita .form-control::placeholder {
+    color: #4b5563;
+}
+
+.form-orbita .form-check-input {
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-glow);
+}
+
+.form-orbita .form-check-input:checked {
+    background-color: var(--nebula-purple);
+    border-color: var(--nebula-purple);
+}
+
+.form-orbita .form-check-label {
+    color: var(--star-white);
+    font-size: 0.9375rem;
+}
+
+/* Toggle Switch */
+.form-switch .form-check-input {
+    width: 3rem;
+    height: 1.5rem;
+    border-radius: 50px;
+}
+
+/* ==========================================================================
+   Tables
+   ========================================================================== */
+
+.table-orbita {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table-orbita thead th {
+    background: rgba(13, 13, 26, 0.6);
+    color: var(--muted-gray);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-glow);
+}
+
+.table-orbita thead th:first-child {
+    border-radius: 12px 0 0 0;
+}
+
+.table-orbita thead th:last-child {
+    border-radius: 0 12px 0 0;
+}
+
+.table-orbita tbody td {
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.08);
+    color: var(--star-white);
+    font-size: 0.9375rem;
+}
+
+.table-orbita tbody tr:hover {
+    background: rgba(139, 92, 246, 0.05);
+}
+
+.table-orbita tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==========================================================================
+   Progress Bar
+   ========================================================================== */
+
+.progress-orbita {
+    background: rgba(10, 10, 15, 0.8);
+    border-radius: 50px;
+    height: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-glow);
+}
+
+.progress-orbita-bar {
+    background: var(--gradient-glow);
+    height: 100%;
+    border-radius: 50px;
+    transition: width 0.5s ease;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+
+.hero-section {
+    position: relative;
+    padding: 10rem 0 6rem;
+    text-align: center;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-bg-glow {
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(107, 33, 168, 0.15) 0%, rgba(30, 64, 175, 0.05) 50%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--star-white);
+}
+
+.gradient-text {
+    background: var(--gradient-glow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--muted-gray);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.6;
+}
+
+.hero-actions {
+    margin-bottom: 5rem;
+}
+
+.hero-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hero-feature-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-glow);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.hero-feature-card:hover {
+    box-shadow: 0 8px 40px rgba(107, 33, 168, 0.15);
+    border-color: rgba(139, 92, 246, 0.4);
+    transform: translateY(-4px);
+}
+
+.feature-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.hero-feature-card h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--star-white);
+}
+
+.hero-feature-card p {
+    font-size: 0.875rem;
+    color: var(--muted-gray);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer-orbita {
+    padding: 2rem 0;
+    text-align: center;
+    border-top: 1px solid var(--border-glow);
+    background: var(--deep-space);
+}
+
+.footer-text {
+    color: var(--muted-gray);
+    font-size: 0.8125rem;
+}
+
+/* ==========================================================================
+   Guild Select
+   ========================================================================== */
+
+.guild-select-page {
+    padding: 8rem 0 4rem;
+    min-height: 100vh;
+}
+
+.guild-select-title {
+    font-size: 2rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.guild-select-subtitle {
+    color: var(--muted-gray);
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.guild-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.guild-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-glow);
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: var(--star-white);
+}
+
+.guild-card:hover {
+    border-color: rgba(139, 92, 246, 0.5);
+    box-shadow: 0 8px 40px rgba(107, 33, 168, 0.2);
+    transform: translateY(-3px);
+    color: var(--star-white);
+}
+
+.guild-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.guild-icon-placeholder {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.guild-info h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+}
+
+.guild-role-badge {
+    font-size: 0.75rem;
+    color: var(--muted-gray);
+    background: rgba(139, 92, 246, 0.1);
+    padding: 0.125rem 0.5rem;
+    border-radius: 50px;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   Dashboard Layout — Sidebar + Content
+   ========================================================================== */
+
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+    padding-top: 64px;
+}
+
+.dashboard-sidebar {
+    width: 260px;
+    background: var(--deep-space);
+    border-right: 1px solid var(--border-glow);
+    padding: 1.5rem 0;
+    flex-shrink: 0;
+    position: fixed;
+    top: 64px;
+    bottom: 0;
+    overflow-y: auto;
+}
+
+.sidebar-guild-info {
+    padding: 0 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border-glow);
+    margin-bottom: 1rem;
+}
+
+.sidebar-guild-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--star-white);
+    margin: 0;
+}
+
+.sidebar-guild-id {
+    font-size: 0.75rem;
+    color: var(--muted-gray);
+    margin: 0;
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav-item a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    color: var(--muted-gray);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.sidebar-nav-item a:hover {
+    color: var(--star-white);
+    background: rgba(139, 92, 246, 0.08);
+}
+
+.sidebar-nav-item.active a {
+    color: var(--star-white);
+    border-left-color: var(--nebula-purple);
+    background: rgba(139, 92, 246, 0.1);
+    box-shadow: inset 4px 0 12px rgba(107, 33, 168, 0.15);
+}
+
+.sidebar-nav-icon {
+    font-size: 1.125rem;
+    width: 24px;
+    text-align: center;
+}
+
+.sidebar-nav-divider {
+    padding: 1rem 1.25rem 0.5rem;
+    list-style: none;
+}
+
+.sidebar-nav-divider span {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted-gray);
+    opacity: 0.6;
+}
+
+/* Dashboard Header — Guild name in navbar */
+.dashboard-header-guild {
+    color: var(--muted-gray);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.dashboard-content {
+    flex: 1;
+    margin-left: 260px;
+    padding: 2rem 2.5rem;
+}
+
+.dashboard-page-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+}
+
+.dashboard-page-subtitle {
+    color: var(--muted-gray);
+    font-size: 0.9375rem;
+    margin-bottom: 2rem;
+}
+
+/* ==========================================================================
+   Dashboard — Stat Cards
+   ========================================================================== */
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-glow);
+    border-radius: 20px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-glow);
+}
+
+.stat-label {
+    font-size: 0.8125rem;
+    color: var(--muted-gray);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--star-white);
+    line-height: 1;
+}
+
+.stat-subtext {
+    font-size: 0.8125rem;
+    color: var(--muted-gray);
+    margin-top: 0.375rem;
+}
+
+/* ==========================================================================
+   Dashboard — Quota Section
+   ========================================================================== */
+
+.quota-section {
+    background: var(--card-bg);
+    border: 1px solid var(--border-glow);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.quota-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.quota-title {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.quota-label {
+    font-size: 0.8125rem;
+    color: var(--muted-gray);
+}
+
+/* ==========================================================================
+   Pagination
+   ========================================================================== */
+
+.pagination-orbita {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.pagination-orbita .page-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-glow);
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    color: var(--muted-gray);
+    font-weight: 500;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.pagination-orbita .page-btn:hover {
+    border-color: rgba(139, 92, 246, 0.5);
+    color: var(--star-white);
+}
+
+.pagination-orbita .page-btn.active {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    color: white;
+}
+
+.pagination-orbita .page-btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Alert / Status Messages
+   ========================================================================== */
+
+.alert-orbita {
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 12px;
+    padding: 0.875rem 1.25rem;
+    color: #86efac;
+    font-size: 0.9375rem;
+    margin-bottom: 1.5rem;
+}
+
+.alert-orbita-danger {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+}
+
+/* ==========================================================================
+   Billing Page
+   ========================================================================== */
+
+.billing-current-plan {
+    margin-bottom: 1.5rem;
+}
+
+.billing-plan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.billing-plan-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 0.375rem;
+}
+
+.billing-plan-stats {
+    display: flex;
+    gap: 2rem;
+}
+
+.billing-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.billing-stat-label {
+    font-size: 0.8125rem;
+    color: var(--muted-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+}
+
+.billing-stat-value {
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.billing-section-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.billing-credits-summary {
+    margin-bottom: 1.5rem;
+}
+
+.credit-balance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+}
+
+.credit-balance-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    background: rgba(10, 10, 15, 0.5);
+    border-radius: 12px;
+    border: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+.credit-provider-name {
+    font-size: 0.8125rem;
+    color: var(--muted-gray);
+    font-weight: 500;
+}
+
+.credit-amount {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--star-white);
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.125rem 0.625rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.status-active {
+    background: rgba(34, 197, 94, 0.15);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.status-pastdue {
+    background: rgba(251, 191, 36, 0.15);
+    color: #fcd34d;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.status-canceled {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.status-trialing {
+    background: rgba(59, 130, 246, 0.15);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.status-paused {
+    background: rgba(148, 163, 184, 0.15);
+    color: var(--muted-gray);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+/* Plan Grid */
+.plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.plan-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-glow);
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.plan-card:hover {
+    border-color: rgba(139, 92, 246, 0.4);
+    box-shadow: 0 8px 40px rgba(107, 33, 168, 0.15);
+}
+
+.plan-card-current {
+    border-color: rgba(139, 92, 246, 0.5);
+    box-shadow: 0 0 20px rgba(107, 33, 168, 0.2);
+}
+
+.plan-current-badge {
+    position: absolute;
+    top: -10px;
+    right: 16px;
+    background: var(--gradient-primary);
+    color: white;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    padding: 0.125rem 0.75rem;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.plan-card-name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem;
+}
+
+.plan-card-price {
+    margin-bottom: 0.5rem;
+}
+
+.plan-price-amount {
+    font-size: 1.75rem;
+    font-weight: 800;
+    background: var(--gradient-glow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.plan-price-period {
+    font-size: 0.875rem;
+    color: var(--muted-gray);
+    font-weight: 500;
+}
+
+.plan-card-limit {
+    font-size: 0.8125rem;
+    color: var(--muted-gray);
+    margin-bottom: 1rem;
+}
+
+.plan-feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    flex: 1;
+}
+
+.plan-feature-list li {
+    font-size: 0.8125rem;
+    color: var(--muted-gray);
+    padding: 0.25rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+}
+
+.plan-feature-list li::before {
+    content: '\2713';
+    position: absolute;
+    left: 0;
+    color: #86efac;
+    font-weight: 700;
+}
+
+/* Credit Pack Grid */
+.credit-group-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--star-white);
+    margin: 1rem 0 0.75rem;
+}
+
+.credit-pack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.credit-pack-card {
+    text-align: center;
+    padding: 1.25rem;
+}
+
+.credit-pack-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--star-white);
+    margin-bottom: 0.25rem;
+}
+
+.credit-pack-chars {
+    font-size: 0.75rem;
+    color: var(--muted-gray);
+    margin-bottom: 0.75rem;
+}
+
+.credit-pack-price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    background: var(--gradient-glow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.25rem;
+    }
+
+    .hero-features {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-sidebar {
+        display: none;
+    }
+
+    .dashboard-content {
+        margin-left: 0;
+    }
+
+    .guild-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-grid {
+        grid-template-columns: 1fr;
+    }
+}

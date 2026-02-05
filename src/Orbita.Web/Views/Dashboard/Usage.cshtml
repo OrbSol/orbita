@@ -1,0 +1,42 @@
+@model UsageViewModel
+@{
+    ViewData["Title"] = "Usage";
+    ViewData["ActivePage"] = "Usage";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="dashboard-page-title">Usage History</h1>
+<p class="dashboard-page-subtitle">Monthly translation usage breakdown for @Model.GuildName.</p>
+
+<div class="card-orbita">
+    @if (Model.Months.Count == 0)
+    {
+        <p style="color: var(--muted-gray); padding: 2rem 0; text-align: center;">No usage data yet.</p>
+    }
+    else
+    {
+        <table class="table-orbita">
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Characters Translated</th>
+                    <th>Translations</th>
+                    <th>From Plan</th>
+                    <th>From Credits</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Months)
+                {
+                    <tr>
+                        <td>@row.MonthLabel</td>
+                        <td>@row.CharactersTranslated.ToString("N0")</td>
+                        <td>@row.TranslationCount.ToString("N0")</td>
+                        <td>@row.CharactersFromPlan.ToString("N0")</td>
+                        <td>@row.CharactersFromCredits.ToString("N0")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

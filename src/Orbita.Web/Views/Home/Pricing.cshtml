@@ -1,0 +1,246 @@
+@{
+    ViewData["Title"] = "Pricing";
+}
+
+<section class="hero-section" style="min-height: auto; padding: 8rem 0 4rem;">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">Mix & Match Your Perfect Plan</h1>
+        <p class="lead text-muted mt-3">Choose your Bot plan, pick your modules, add Translation if you need it.</p>
+    </div>
+</section>
+
+<!-- Bot Features Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-2">Bot Features</h2>
+        <p class="text-center text-muted mb-5">Pick the modules you need. Free tier includes plain text welcome/leave and basic dashboard.</p>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <h4>Starter</h4>
+                        <h2 class="text-primary">$4.99<small class="text-muted fs-6">/mo</small></h2>
+                        <p class="fw-bold">Pick 1 Module</p>
+                        <hr />
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-1">&#10003; Choose 1 of 4 feature modules</li>
+                            <li class="mb-1">&#10003; Welcome/Leave (plain text)</li>
+                            <li class="mb-1">&#10003; Basic Dashboard</li>
+                        </ul>
+                        <a href="/Dashboard/Billing" class="btn btn-outline-primary mt-3">Get Started</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center border-primary">
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">Popular</span>
+                        <h4>Plus</h4>
+                        <h2 class="text-primary">$9.99<small class="text-muted fs-6">/mo</small></h2>
+                        <p class="fw-bold">Pick 2 Modules</p>
+                        <hr />
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-1">&#10003; Choose 2 of 4 feature modules</li>
+                            <li class="mb-1">&#10003; Welcome/Leave (plain text)</li>
+                            <li class="mb-1">&#10003; Basic Dashboard</li>
+                        </ul>
+                        <a href="/Dashboard/Billing" class="btn btn-primary mt-3">Get Started</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <span class="badge bg-warning text-dark mb-2">Best Value</span>
+                        <h4>Pro</h4>
+                        <h2 class="text-primary">$14.99<small class="text-muted fs-6">/mo</small></h2>
+                        <p class="fw-bold">All 4 Modules + Premium</p>
+                        <hr />
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-1">&#10003; All 4 modules activated</li>
+                            <li class="mb-1">&#10003; Auto-Mod: regex, unlimited rules, mute/kick</li>
+                            <li class="mb-1">&#10003; Custom Commands: unlimited, embeds</li>
+                            <li class="mb-1">&#10003; Expanded Audit Logging</li>
+                            <li class="mb-1">&#10003; Priority Support</li>
+                        </ul>
+                        <a href="/Dashboard/Billing" class="btn btn-outline-primary mt-3">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module Cards -->
+        <h4 class="text-center mt-5 mb-4">The 4 Modules</h4>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h5>Community</h5>
+                        <ul class="list-unstyled text-start small">
+                            <li>&#8226; Welcome/Leave (embeds)</li>
+                            <li>&#8226; Starboard</li>
+                            <li>&#8226; Reaction Roles</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h5>Moderation</h5>
+                        <ul class="list-unstyled text-start small">
+                            <li>&#8226; Auto-Mod (5 text rules)</li>
+                            <li>&#8226; Audit Logging (basic)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h5>Engagement</h5>
+                        <ul class="list-unstyled text-start small">
+                            <li>&#8226; XP / Leveling</li>
+                            <li>&#8226; Custom Commands (10, text)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h5>Analytics</h5>
+                        <ul class="list-unstyled text-start small">
+                            <li>&#8226; Log Channel</li>
+                            <li>&#8226; Live Stats</li>
+                            <li>&#8226; Channel Controls</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Translation Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-2">Translation</h2>
+        <p class="text-center text-muted mb-5">Independent subscription. Flag reactions, slash commands, and quality voting included in all tiers.</p>
+
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <h4>Free</h4>
+                        <h2 class="text-primary">$0</h2>
+                        <p>15,000 chars (one-time)</p>
+                        <hr />
+                        <ul class="list-unstyled text-start small">
+                            <li class="mb-1">&#10003; Azure Translator</li>
+                            <li class="mb-1">&#10003; Flag Reactions</li>
+                            <li class="mb-1">&#10003; Slash Command / DM</li>
+                            <li class="mb-1">&#10003; Quality Voting</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <h4>Starter</h4>
+                        <h2 class="text-primary">$4.99<small class="text-muted fs-6">/mo</small></h2>
+                        <p>150,000 chars/mo</p>
+                        <hr />
+                        <ul class="list-unstyled text-start small">
+                            <li class="mb-1">&#10003; Azure Translator</li>
+                            <li class="mb-1">&#10003; Thread Reply + Embed Mode</li>
+                            <li class="mb-1">&#10003; Translation Logs</li>
+                        </ul>
+                        <a href="/Dashboard/Billing" class="btn btn-outline-primary btn-sm mt-3">Get Started</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <h4>Plus</h4>
+                        <h2 class="text-primary">$9.99<small class="text-muted fs-6">/mo</small></h2>
+                        <p>400,000 chars/mo</p>
+                        <hr />
+                        <ul class="list-unstyled text-start small">
+                            <li class="mb-1">&#10003; Azure + Google Cloud (125K cap)</li>
+                            <li class="mb-1">&#10003; Smart Fallback + Glossary</li>
+                            <li class="mb-1">&#10003; Thread Batch</li>
+                        </ul>
+                        <a href="/Dashboard/Billing" class="btn btn-outline-primary btn-sm mt-3">Get Started</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <h4>Pro</h4>
+                        <h2 class="text-primary">$14.99<small class="text-muted fs-6">/mo</small></h2>
+                        <p>900,000 chars/mo</p>
+                        <hr />
+                        <ul class="list-unstyled text-start small">
+                            <li class="mb-1">&#10003; Azure + Google (200K) + DeepL (75K)</li>
+                            <li class="mb-1">&#10003; Webhook Mimicry</li>
+                            <li class="mb-1">&#10003; Everything in Plus</li>
+                        </ul>
+                        <a href="/Dashboard/Billing" class="btn btn-outline-primary btn-sm mt-3">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Credit Packs Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-2">Credit Packs</h2>
+        <p class="text-center text-muted mb-5">Need more characters? Buy credit packs anytime, available to all users.</p>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-header text-center"><h5 class="mb-0">Azure</h5></div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="d-flex justify-content-between mb-2"><span>100K chars</span><strong>$3.99</strong></li>
+                            <li class="d-flex justify-content-between mb-2"><span>500K chars</span><strong>$14.99</strong></li>
+                            <li class="d-flex justify-content-between"><span>2M chars</span><strong>$49.99</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-header text-center"><h5 class="mb-0">Google Cloud</h5></div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="d-flex justify-content-between mb-2"><span>100K chars</span><strong>$5.99</strong></li>
+                            <li class="d-flex justify-content-between mb-2"><span>500K chars</span><strong>$19.99</strong></li>
+                            <li class="d-flex justify-content-between"><span>2M chars</span><strong>$69.99</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-header text-center"><h5 class="mb-0">DeepL</h5></div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="d-flex justify-content-between mb-2"><span>100K chars</span><strong>$6.99</strong></li>
+                            <li class="d-flex justify-content-between mb-2"><span>500K chars</span><strong>$24.99</strong></li>
+                            <li class="d-flex justify-content-between"><span>2M chars</span><strong>$89.99</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

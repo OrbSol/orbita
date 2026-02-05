@@ -1,0 +1,151 @@
+@{
+    ViewData["Title"] = "Setup";
+}
+
+<section class="hero-section" style="min-height: auto; padding: 8rem 0 4rem;">
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-content">
+        <h1 class="hero-title">Get Started in <span class="gradient-text">3 Easy Steps</span></h1>
+        <p class="hero-subtitle">Set up Orbita in your Discord server in under a minute.</p>
+
+        <!-- Step Cards -->
+        <div class="hero-features" style="max-width: 900px; margin-bottom: 4rem;">
+            <div class="hero-feature-card">
+                <div class="feature-icon" style="font-size: 2.5rem; font-weight: 800; background: var(--gradient-glow); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">1</div>
+                <h3>Add the Bot</h3>
+                <p>Invite Orbita to your Discord server using the Add Bot button. The bot will automatically provision your server with the Free plan.</p>
+            </div>
+            <div class="hero-feature-card">
+                <div class="feature-icon" style="font-size: 2.5rem; font-weight: 800; background: var(--gradient-glow); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">2</div>
+                <h3>Configure Settings</h3>
+                <p>Log in to the web dashboard, select your server, and customize translation settings, delivery mode, glossary, and language preferences.</p>
+            </div>
+            <div class="hero-feature-card">
+                <div class="feature-icon" style="font-size: 2.5rem; font-weight: 800; background: var(--gradient-glow); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">3</div>
+                <h3>Start Translating</h3>
+                <p>React to any message with a country flag emoji, use <code>/orbita-translate</code>, or DM the bot directly. It's that simple!</p>
+            </div>
+        </div>
+
+        <!-- Slash Commands Reference -->
+        <div style="max-width: 700px; margin: 0 auto 3rem;">
+            <h2 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 1.5rem;">Slash Commands</h2>
+            <div class="card-orbita" style="text-align: left;">
+                <table class="table-orbita">
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code style="color: var(--electric-blue);">/orbita-setup</code></td>
+                            <td>View your server's current configuration</td>
+                        </tr>
+                        <tr>
+                            <td><code style="color: var(--electric-blue);">/orbita-help</code></td>
+                            <td>Show usage guide and available commands</td>
+                        </tr>
+                        <tr>
+                            <td><code style="color: var(--electric-blue);">/orbita-stats</code></td>
+                            <td>View plan usage, character counts, and credits</td>
+                        </tr>
+                        <tr>
+                            <td><code style="color: var(--electric-blue);">/orbita-language [code]</code></td>
+                            <td>Get or set the default translation language</td>
+                        </tr>
+                        <tr>
+                            <td><code style="color: var(--electric-blue);">/orbita-translate [text] [language]</code></td>
+                            <td>Translate any text on demand into a target language</td>
+                        </tr>
+                        <tr>
+                            <td><code style="color: var(--electric-blue);">/orbita-translate-thread [count]</code></td>
+                            <td>Translate the last N messages in the current channel</td>
+                        </tr>
+                        <tr>
+                            <td><code style="color: var(--electric-blue);">/orbita-roles</code></td>
+                            <td>Post a flag emoji message for language-based reaction role assignment</td>
+                        </tr>
+                        <tr>
+                            <td><code style="color: var(--electric-blue);">/orbita-live-stats</code></td>
+                            <td>Display top languages, translations today, and live usage stats</td>
+                        </tr>
+                        <tr>
+                            <td><code style="color: var(--electric-blue);">/orbita-rank [user?]</code></td>
+                            <td>Show your XP, level, progress to next level, and server rank</td>
+                        </tr>
+                        <tr>
+                            <td><code style="color: var(--electric-blue);">/orbita-leaderboard</code></td>
+                            <td>Display the top 10 members by XP in the server</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div style="max-width: 700px; margin: 0 auto;">
+            <h2 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 1.5rem;">Frequently Asked Questions</h2>
+
+            <div class="card-orbita" style="text-align: left; margin-bottom: 1rem; padding: 1.25rem 1.5rem;">
+                <h4 style="font-weight: 700; margin-bottom: 0.5rem;">Which languages are supported?</h4>
+                <p style="color: var(--muted-gray); margin: 0; font-size: 0.9375rem;">Orbita supports 55+ languages via country flag emoji reactions. Any flag that maps to a recognized language code is supported, including major languages like Spanish, French, German, Japanese, Korean, Chinese, Arabic, and many more.</p>
+            </div>
+
+            <div class="card-orbita" style="text-align: left; margin-bottom: 1rem; padding: 1.25rem 1.5rem;">
+                <h4 style="font-weight: 700; margin-bottom: 0.5rem;">What happens when I run out of characters?</h4>
+                <p style="color: var(--muted-gray); margin: 0; font-size: 0.9375rem;">When your monthly plan quota is exhausted, Orbita will attempt to use your credit balance. If no credits remain, translations will pause until your quota resets on the first of the next month, or you purchase a credit pack.</p>
+            </div>
+
+            <div class="card-orbita" style="text-align: left; margin-bottom: 1rem; padding: 1.25rem 1.5rem;">
+                <h4 style="font-weight: 700; margin-bottom: 0.5rem;">Can I use multiple translation providers?</h4>
+                <p style="color: var(--muted-gray); margin: 0; font-size: 0.9375rem;">Yes! Pro and Elite plans support multiple providers with smart fallback. If one provider fails or hits its cap, Orbita automatically routes to the next available provider.</p>
+            </div>
+
+            <div class="card-orbita" style="text-align: left; margin-bottom: 1rem; padding: 1.25rem 1.5rem;">
+                <h4 style="font-weight: 700; margin-bottom: 0.5rem;">What are Thread Reply Mode and Embed Mode?</h4>
+                <p style="color: var(--muted-gray); margin: 0; font-size: 0.9375rem;">Thread Reply Mode posts translations in a thread under the original message, keeping channels clean. Embed Mode sends translations as rich embeds without requiring webhook permissions. Both are available on Basic plans and above, and can be toggled in your dashboard settings.</p>
+            </div>
+
+            <div class="card-orbita" style="text-align: left; margin-bottom: 1rem; padding: 1.25rem 1.5rem;">
+                <h4 style="font-weight: 700; margin-bottom: 0.5rem;">How does the Translation Glossary work?</h4>
+                <p style="color: var(--muted-gray); margin: 0; font-size: 0.9375rem;">The glossary lets you define custom term replacements per target language. After a translation is produced, Orbita swaps in your preferred terms — useful for brand names, technical jargon, or community-specific words. Available on Pro and Elite plans.</p>
+            </div>
+
+            <div class="card-orbita" style="text-align: left; margin-bottom: 1rem; padding: 1.25rem 1.5rem;">
+                <h4 style="font-weight: 700; margin-bottom: 0.5rem;">Can the bot translate DMs?</h4>
+                <p style="color: var(--muted-gray); margin: 0; font-size: 0.9375rem;">Yes! Send a direct message to the Orbita bot and it will translate your text to your configured language. DM translation is rate-limited to 10 translations per hour per user and is available on all plans.</p>
+            </div>
+
+            <div class="card-orbita" style="text-align: left; margin-bottom: 1rem; padding: 1.25rem 1.5rem;">
+                <h4 style="font-weight: 700; margin-bottom: 0.5rem;">Do credits expire?</h4>
+                <p style="color: var(--muted-gray); margin: 0; font-size: 0.9375rem;">No. Credit packs never expire. Once purchased, they remain in your balance until used.</p>
+            </div>
+
+            <div class="card-orbita" style="text-align: left; margin-bottom: 1rem; padding: 1.25rem 1.5rem;">
+                <h4 style="font-weight: 700; margin-bottom: 0.5rem;">How does webhook mimicry work?</h4>
+                <p style="color: var(--muted-gray); margin: 0; font-size: 0.9375rem;">On the Elite plan, translations appear as if they were posted by the original message author, using their username and avatar. This creates a seamless translation experience without cluttering the channel with bot messages.</p>
+            </div>
+
+            <div class="card-orbita" style="text-align: left; margin-bottom: 1rem; padding: 1.25rem 1.5rem;">
+                <h4 style="font-weight: 700; margin-bottom: 0.5rem;">How does the XP / Leveling system work?</h4>
+                <p style="color: var(--muted-gray); margin: 0; font-size: 0.9375rem;">Members earn XP for each message they send (with a cooldown to prevent spam). As they accumulate XP, they level up automatically. You can configure role rewards so members receive specific roles when they reach certain levels. Use <code>/orbita-rank</code> to check your progress and <code>/orbita-leaderboard</code> to see the top members. Available on Basic plans and above.</p>
+            </div>
+
+            <div class="card-orbita" style="text-align: left; margin-bottom: 1rem; padding: 1.25rem 1.5rem;">
+                <h4 style="font-weight: 700; margin-bottom: 0.5rem;">How do I set up auto-moderation?</h4>
+                <p style="color: var(--muted-gray); margin: 0; font-size: 0.9375rem;">Enable Auto-Mod in your dashboard and create rules with text or regex patterns. When a message matches a rule, Orbita can automatically delete it, warn the user, mute them, or kick them. Basic plans support up to 5 text-based rules; Pro and Elite plans unlock regex patterns with unlimited rules.</p>
+            </div>
+
+            <div class="card-orbita" style="text-align: left; padding: 1.25rem 1.5rem;">
+                <h4 style="font-weight: 700; margin-bottom: 0.5rem;">How do welcome and leave messages work?</h4>
+                <p style="color: var(--muted-gray); margin: 0; font-size: 0.9375rem;">Configure a welcome channel and customize your messages using template variables like {username}, {server}, and {membercount}. When a member joins or leaves, Orbita sends your configured message automatically. You can choose between plain text or embed format. Available on all plans including Free.</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <a href="/Auth/Login" class="btn-orbita-primary btn-lg">Get Started</a>
+        </div>
+    </div>
+</section>

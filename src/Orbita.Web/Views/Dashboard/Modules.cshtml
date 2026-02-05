@@ -1,0 +1,135 @@
+@model Orbita.Web.Models.ModuleSelectionViewModel
+@{
+    ViewData["Title"] = "Modules";
+    ViewData["ActivePage"] = "Modules";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+
+    var moduleDescriptions = new Dictionary<Orbita.Core.Enums.FeatureModule, (string Title, string Description, string Icon)>
+    {
+        [Orbita.Core.Enums.FeatureModule.Community] = ("Community", "Welcome/Leave embeds, Starboard, Reaction Roles", "bi-people-fill"),
+        [Orbita.Core.Enums.FeatureModule.Moderation] = ("Moderation", "Auto-Mod (5 text rules), Audit Logging (basic)", "bi-shield-fill"),
+        [Orbita.Core.Enums.FeatureModule.Engagement] = ("Engagement", "XP / Leveling, Custom Commands (10, text only)", "bi-graph-up-arrow"),
+        [Orbita.Core.Enums.FeatureModule.Analytics] = ("Analytics", "Log Channel, Live Stats, Channel Controls", "bi-bar-chart-fill")
+    };
+}
+
+<div class="container-fluid">
+    <h2 class="mb-4">Bot Feature Modules</h2>
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success alert-dismissible fade show">@success <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    }
+    @if (TempData["Error"] is string error)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">@error <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    }
+    @if (TempData["Info"] is string info)
+    {
+        <div class="alert alert-info alert-dismissible fade show">@info <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    }
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Current Bot Tier: <span class="badge bg-primary">@Model.CurrentBotTier</span></h5>
+            @if (Model.IsProTier)
+            {
+                <p class="text-muted mb-0">Pro tier includes all modules with premium upgrades.</p>
+            }
+            else if (Model.MaxModules > 0)
+            {
+                <p class="text-muted mb-0">
+                    <strong>@Model.SelectedModules.Count of @Model.MaxModules</strong> modules selected.
+                </p>
+            }
+            else
+            {
+                <p class="text-muted mb-0">
+                    Upgrade to a Bot Features plan to activate modules.
+                    <a href="@Url.Action("Billing", "Dashboard")">View plans</a>
+                </p>
+            }
+        </div>
+    </div>
+
+    <form method="post" asp-action="Modules">
+        <div class="row g-4">
+            @foreach (var module in Model.AvailableModules)
+            {
+                var info = moduleDescriptions[module];
+                var isSelected = Model.SelectedModules.Contains(module);
+                var isDisabled = Model.IsProTier || Model.MaxModules == 0;
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 @(isSelected ? "border-primary" : "")">
+                        <div class="card-body text-center">
+                            <i class="bi @info.Icon fs-1 text-primary mb-2 d-block"></i>
+                            <h5 class="card-title">@info.Title</h5>
+                            <p class="card-text text-muted small">@info.Description</p>
+
+                            @if (Model.IsProTier)
+                            {
+                                <div class="form-check form-switch d-flex justify-content-center">
+                                    <input type="checkbox" class="form-check-input" checked disabled />
+                                    <input type="hidden" name="selectedModules" value="@module" />
+                                </div>
+                                <small class="text-success">Included with Pro</small>
+                            }
+                            else if (Model.MaxModules > 0)
+                            {
+                                <div class="form-check form-switch d-flex justify-content-center">
+                                    <input type="checkbox" class="form-check-input module-toggle"
+                                           name="selectedModules" value="@module"
+                                           @(isSelected ? "checked" : "")
+                                           data-max="@Model.MaxModules" />
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Locked</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.IsProTier && Model.MaxModules > 0)
+        {
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">Save Module Selections</button>
+            </div>
+        }
+    </form>
+
+    @if (Model.IsProTier)
+    {
+        <div class="card mt-4">
+            <div class="card-header"><h5 class="mb-0">Pro-Only Premium Upgrades</h5></div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Auto-Mod: regex patterns, unlimited rules, mute/kick actions</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Custom Commands: unlimited, embed responses</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Audit Logging: expanded (message edits/deletes, role changes)</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Webhook Mimicry (translation)</li>
+                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Priority Support</li>
+                </ul>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+<script>
+    document.querySelectorAll('.module-toggle').forEach(function(toggle) {
+        toggle.addEventListener('change', function() {
+            var max = parseInt(this.dataset.max);
+            var checked = document.querySelectorAll('.module-toggle:checked').length;
+            if (checked > max) {
+                this.checked = false;
+                alert('You can select up to ' + max + ' modules with your current plan.');
+            }
+        });
+    });
+</script>
+}

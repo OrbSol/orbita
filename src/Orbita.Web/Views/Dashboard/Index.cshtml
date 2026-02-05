@@ -1,0 +1,41 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["ActivePage"] = "Overview";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="dashboard-page-title">Overview</h1>
+<p class="dashboard-page-subtitle">Monitor your guild's translation usage and plan status.</p>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="stat-label">Current Plan</div>
+        <div class="stat-value">@Model.PlanName</div>
+        <div class="stat-subtext">@Model.PlanTier tier</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Translations This Month</div>
+        <div class="stat-value">@Model.TranslationCountThisMonth.ToString("N0")</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Characters Used</div>
+        <div class="stat-value">@Model.CharactersUsedThisMonth.ToString("N0")</div>
+        <div class="stat-subtext">of @Model.MonthlyCharacterLimit.ToString("N0") limit</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Credit Balance</div>
+        <div class="stat-value">@Model.CreditBalance.ToString("N0")</div>
+        <div class="stat-subtext">characters remaining</div>
+    </div>
+</div>
+
+<div class="quota-section">
+    <div class="quota-header">
+        <span class="quota-title">Monthly Quota</span>
+        <span class="quota-label">@Model.CharactersUsedThisMonth.ToString("N0") / @Model.MonthlyCharacterLimit.ToString("N0") characters (@Model.QuotaPercentUsed%)</span>
+    </div>
+    <div class="progress-orbita">
+        <div class="progress-orbita-bar" style="width: @(Math.Min(Model.QuotaPercentUsed, 100))%"></div>
+    </div>
+</div>

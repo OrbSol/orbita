@@ -1,0 +1,26 @@
+@model Orbita.Web.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<section class="hero-section" style="min-height: 80vh; padding: 8rem 0 4rem;">
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-content">
+        <div class="feature-icon" style="font-size: 4rem; margin-bottom: 1.5rem;">⚠</div>
+        <h1 class="hero-title">Something went <span class="gradient-text">wrong</span></h1>
+        <p class="hero-subtitle">An unexpected error occurred. Please try again later.</p>
+
+        @if (Model.ShowRequestId)
+        {
+            <div class="card-orbita" style="max-width: 500px; margin: 2rem auto; text-align: left;">
+                <p style="color: var(--muted-gray); font-size: 0.875rem; margin: 0;">
+                    <strong style="color: var(--star-white);">Request ID:</strong> @Model.RequestId
+                </p>
+            </div>
+        }
+
+        <div style="margin-top: 2rem;">
+            <a href="/" class="btn-orbita-primary">Back to Home</a>
+        </div>
+    </div>
+</section>
